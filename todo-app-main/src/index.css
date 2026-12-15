@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Colour tokens swap under .dark, so `bg-paper text-ink` works in both themes. */
+:root {
+  --ink: #0b0b0c;
+  --ink-2: #45484d;
+  --paper: #ffffff;
+  --paper-2: #f1f2f4;
+  --line: #d9dbdf;
+  --alert: #e11d48;
+  color-scheme: light;
+}
+
+:root.dark {
+  --ink: #f4f5f6;
+  --ink-2: #a9acb2;
+  --paper: #0b0b0c;
+  --paper-2: #1a1b1e;
+  --line: #2c2e32;
+  --alert: #fb7185;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-line: var(--line);
+  --color-alert: var(--alert);
+}
+
+@theme {
+  --font-sans: 'Radio Canada Big', 'Trebuchet MS', sans-serif;
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --animate-rise: rise 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply min-h-screen bg-paper font-sans text-ink antialiased;
+    transition: background-color 0.25s, color 0.25s;
+  }
+
+  ::selection {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  button,
+  a,
+  label {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
